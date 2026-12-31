@@ -21,10 +21,25 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
-- name: Accept Android SDK licenses
-  run: |
-    mkdir -p "$ANDROID_HOME/licenses"
-    yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses name: Set up Gradle
+             - name: Accept Android SDK Licenses
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          SDKMANAGER=$(find "${ANDROID_HOME}/cmdline-tools" \
+            -type f -name sdkmanager | sort -V | tail -n 1)
+
+          if [[ -z "$SDKMANAGER" ]]; then
+            echo "Error: Android SDK Manager not found"
+            exit 1
+          fi
+
+          echo "Using: $SDKMANAGER"
+
+          yes | "$SDKMANAGER" --licenses
+  
+   
+  name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
       - name: Build APK
