@@ -23,12 +23,8 @@ jobs:
         uses: android-actions/setup-android@v3
 - name: Accept Android SDK licenses
   run: |
-    set -e
     mkdir -p "$ANDROID_HOME/licenses"
-    yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses
-
-
-      - name: Set up Gradle
+    yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
       - name: Build APK
